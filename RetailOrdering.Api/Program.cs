@@ -1,4 +1,3 @@
-
 using Microsoft.EntityFrameworkCore;
 using RetailOrdering.Api.Data;
 
@@ -12,6 +11,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Controllers
 builder.Services.AddControllers();
+// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddOpenApi();
 
 // Database Connection
 var connectionString = builder.Configuration
@@ -39,9 +40,11 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
+// Configure the HTTP request pipeline.
 // Swagger UI
 if (app.Environment.IsDevelopment())
 {
+    app.MapOpenApi();
     app.UseSwagger();
     app.UseSwaggerUI();
 }

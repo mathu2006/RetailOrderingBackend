@@ -1,5 +1,4 @@
-﻿
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using RetailOrdering.Api.Models;
 
 namespace RetailOrdering.Api.Data
